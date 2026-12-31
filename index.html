@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#211936">
+<meta name="description" content="The Friendship Zone — play, laugh, connect and make memories.">
+<title>The Friendship Zone 💜</title>
+<style>
+:root{--bg:#100d1b;--panel:#211a35;--panel2:#2b2144;--ink:#fff9ff;--muted:#c5bad6;--pink:#ff8db7;--gold:#f5d58b;--lav:#bba3ff;--line:#ffffff1c;--shadow:0 18px 55px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 10% 0%,#39244d 0,transparent 33%),radial-gradient(circle at 100% 20%,#34254d 0,transparent 30%),var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}.shell{max-width:1050px;margin:auto;padding:18px 16px 55px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 18px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.3px}.brandmark{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--pink),var(--lav));display:grid;place-items:center;color:#211936;font-size:23px;box-shadow:0 8px 25px #ff8db744}.tiny{font-size:12px;color:var(--muted)}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--muted);font-size:12px;background:#ffffff08}
+.hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:28px;padding:clamp(24px,5vw,48px);background:linear-gradient(120deg,#33234cdd,#201a35ee 65%,#3a2446dd);box-shadow:var(--shadow);animation:rise .7s ease both}.hero:after{content:"✦";position:absolute;font-size:180px;color:#ffffff09;right:5%;top:-30px;transform:rotate(15deg)}.eyebrow{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(35px,7vw,64px);line-height:1.02;margin:13px 0 12px;max-width:680px;letter-spacing:-2px}.gradient{background:linear-gradient(90deg,var(--pink),var(--gold),var(--lav));-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:570px;line-height:1.7;margin:0 0 23px}.actions{display:flex;flex-wrap:wrap;gap:10px}.btn{padding:12px 17px;border-radius:14px;font-weight:800;transition:.2s;display:inline-flex;align-items:center;justify-content:center;gap:8px}.btn:hover,.game:hover{transform:translateY(-2px)}.primary{background:linear-gradient(135deg,var(--pink),#d8b5ff);color:#261832;box-shadow:0 8px 22px #ff8db733}.secondary{background:#ffffff0d;color:var(--ink);border:1px solid var(--line)}.section{margin-top:34px}.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}.sectionhead h2{margin:0;font-size:22px}.sectionhead p{margin:5px 0 0;color:var(--muted);font-size:13px}.games{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.game{position:relative;text-align:left;min-height:160px;padding:18px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(145deg,#2a2141,#1b172b);color:var(--ink);transition:.2s;box-shadow:0 8px 24px #0002}.game .emoji{font-size:28px;display:block;margin-bottom:12px}.game strong{display:block;font-size:16px}.game small{display:block;color:var(--muted);line-height:1.45;margin-top:6px}.tag{display:inline-block;color:var(--gold);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-top:12px}
+.playbox{display:none;margin-top:18px;padding:22px;border-radius:22px;background:linear-gradient(145deg,#33264e,#211a35);border:1px solid #cbb4ff44;box-shadow:var(--shadow);animation:rise .3s ease}.playbox.show{display:block}.playtop{display:flex;justify-content:space-between;align-items:center;gap:10px}.playtop h3{margin:0;font-size:19px}.close{background:#ffffff12;color:var(--ink);border:1px solid var(--line);width:34px;height:34px;border-radius:11px}.prompt{font-size:clamp(19px,3.5vw,27px);line-height:1.4;margin:23px 0;color:#fff}.playactions{display:flex;flex-wrap:wrap;gap:9px}.answer{color:var(--muted);font-size:13px;min-height:20px;margin-top:14px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{background:#ffffff0d;border:1px solid var(--line);color:var(--ink);padding:10px 13px;border-radius:12px}.daily{display:flex;align-items:center;justify-content:space-between;gap:18px;background:linear-gradient(110deg,#4a2c4b,#282044);border:1px solid var(--line);border-radius:22px;padding:21px}.daily h3{margin:5px 0}.daily p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.dailyicon{font-size:40px}.footer{text-align:center;color:#a99bbd;font-size:12px;margin-top:35px;line-height:1.8}.toast{position:fixed;bottom:18px;left:50%;transform:translate(-50%,20px);opacity:0;background:#f5d58b;color:#241832;padding:11px 16px;border-radius:12px;font-weight:800;font-size:13px;transition:.25s;pointer-events:none;z-index:5}.toast.on{opacity:1;transform:translate(-50%,0)}.modalback{display:none;position:fixed;inset:0;background:#090711bb;z-index:4;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modal{width:min(480px,100%);background:#241c38;border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow)}.modal h3{margin-top:0}.modal input{width:100%;padding:13px;border-radius:12px;border:1px solid var(--line);background:#171226;color:white;margin:8px 0 14px}.note{font-size:12px;color:var(--muted);line-height:1.6}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(max-width:700px){.games{grid-template-columns:repeat(2,1fr)}.game{min-height:150px;padding:15px}.daily{align-items:flex-start}}@media(max-width:390px){.games{grid-template-columns:1fr 1fr}.game strong{font-size:14px}.game small{font-size:11px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header class="top"><div class="brand"><div class="brandmark">♡</div><div>THE FRIENDSHIP ZONE<div class="tiny">PLAY • CONNECT • LAUGH</div></div></div><div class="pill">A little space for good vibes ✨</div></header>
+<main>
+<section class="hero">
+<div class="eyebrow">Your group chat just got more interesting</div>
+<h1>Every conversation can become a <span class="gradient">memory.</span></h1>
+<p>Pick a game, send a challenge, share a laugh and learn something new about each other. No pressure, no awkwardness — just good friendship.</p>
+<div class="actions"><button class="btn primary" onclick="openGame('number')">🎲 Start playing</button><button class="btn secondary" onclick="shareSite()">↗ Share the zone</button></div>
+</section>
+<section class="section">
+<div class="sectionhead"><div><h2>Choose your game</h2><p>Tap any card to get a fresh prompt.</p></div><span class="tiny">8 ways to connect</span></div>
+<div class="games">
+<button class="game" onclick="openGame('number')"><span class="emoji">🎲</span><strong>Pick a Number</strong><small>Choose 1–30 and unlock a question.</small><span class="tag">Surprise me</span></button>
+<button class="game" onclick="openGame('would')"><span class="emoji">🤔</span><strong>Would You Rather?</strong><small>Two choices. One interesting conversation.</small><span class="tag">Quick choice</span></button>
+<button class="game" onclick="openGame('truth')"><span class="emoji">💬</span><strong>Truth or Dare</strong><small>Friendly questions and harmless dares.</small><span class="tag">Take a turn</span></button>
+<button class="game" onclick="openGame('emoji')"><span class="emoji">🧩</span><strong>Decode the Emoji</strong><small>Guess the phrase from the clues.</small><span class="tag">Guess it</span></button>
+<button class="game" onclick="openGame('deep')"><span class="emoji">💜</span><strong>Real Talk</strong><small>Thoughtful questions for meaningful chats.</small><span class="tag">Get talking</span></button>
+<button class="game" onclick="openGame('funny')"><span class="emoji">😂</span><strong>Funny Challenges</strong><small>Little tasks to bring out the laughs.</small><span class="tag">Make a memory</span></button>
+<button class="game" onclick="openGame('know')"><span class="emoji">🫶</span><strong>How Well Do We Know?</strong><small>Learn each other's favourites and habits.</small><span class="tag">Friendship</span></button>
+<button class="game" onclick="openGame('kind')"><span class="emoji">🌟</span><strong>Kindness Challenge</strong><small>Spread encouragement and appreciation.</small><span class="tag">Good energy</span></button>
+</div>
+<div class="playbox" id="playbox" aria-live="polite">
+<div class="playtop"><h3 id="playtitle">Pick a Number</h3><button class="close" onclick="closeGame()" aria-label="Close game">✕</button></div>
+<div class="prompt" id="prompt">Choose a number from 1 to 30.</div>
+<div id="choices" class="chips"></div>
+<div class="playactions" style="margin-top:16px"><button class="btn primary" id="nextbtn" onclick="nextPrompt()">Another one ↻</button><button class="btn secondary" onclick="sendPrompt()">Send on WhatsApp ↗</button></div>
+<div class="answer" id="answer"></div>
+</div>
+</section>
+<section class="section">
+<div class="daily"><div><div class="eyebrow">Today's little challenge</div><h3>Make someone's day brighter 🌷</h3><p>Send a friend one genuine compliment or a message reminding them that they're appreciated. Keep it honest and kind.</p><button class="btn secondary" style="margin-top:14px" onclick="shareText('🌷 Today’s Friendship Zone challenge: Send someone one genuine compliment or a kind message. Small kindness can make a big difference!')">Share today's challenge ↗</button></div><div class="dailyicon">💌</div></div>
+</section>
+<section class="section">
+<div class="sectionhead"><div><h2>How to play together</h2><p>Works right inside your WhatsApp conversations.</p></div></div>
+<div class="games">
+<div class="game"><span class="emoji">1️⃣</span><strong>Choose a game</strong><small>Open a game and get a question or challenge.</small></div>
+<div class="game"><span class="emoji">2️⃣</span><strong>Share it</strong><small>Tap “Send on WhatsApp” and choose your friend or group.</small></div>
+<div class="game"><span class="emoji">3️⃣</span><strong>Take turns</strong><small>Both answer, laugh and keep the conversation going.</small></div>
+</div>
+</section>
+</main>
+<footer class="footer">THE FRIENDSHIP ZONE 💜<br>Good friendships grow through kindness, honesty and shared moments.<br><span class="tiny">A personal project made to bring friends closer.</span></footer>
+</div>
+<div class="toast" id="toast">Copied!</div>
+<script>
+const bank={
+number:[
+"What's one small thing that can instantly improve your day?","What is a memory that still makes you laugh?","If you could learn one new skill this year, what would it be?","What's a song you can listen to again and again?","What is one thing you wish more people understood about you?","What's your funniest school memory?","If we planned a friends' day out, what should we do?","What is a quality you value most in a friend?","What's something new you'd love to try?","What always makes you laugh, even on a bad day?","What is one goal you're excited about?","What's your favourite way to relax after a busy day?","Which fictional world would you visit for one day?","What's a compliment you still remember?","What is one thing you're grateful for today?","If you could have dinner with any three people, who would you choose?","What is a random talent you have?","What is your ideal weekend afternoon?","What's a childhood game you miss?","What makes a conversation unforgettable?","What's one place you'd love to visit?","What is a funny misunderstanding you've had?","Which food could you happily eat often?","What is something you're proud of learning?","What's your go-to way to cheer up a friend?","What would your perfect celebration look like?","What is one tradition you'd like to start with friends?","What is a little thing that makes you feel appreciated?","What's one adventure you want to have someday?","Describe your current mood using three words."
+],
+would:["Would you rather have a whole day of laughter or a whole day of peaceful adventure?","Would you rather explore a new city with friends or have a cosy movie night?","Would you rather be amazing at cooking or amazing at telling stories?","Would you rather receive a thoughtful handwritten note or a surprise voice message?","Would you rather travel to the mountains or relax beside the sea?","Would you rather always find the perfect song or always find the perfect snack?","Would you rather plan the adventure or be surprised by the plan?","Would you rather replay your happiest day or preview one exciting future day?"],
+truth:["TRUTH: What's one thing a good friend does that means a lot to you?","DARE: Send the group a voice note saying a tongue twister three times.","TRUTH: What's a funny habit you have?","DARE: Describe your day using only five emojis.","TRUTH: What is something you're looking forward to?","DARE: Give someone in the chat a sincere, specific compliment.","TRUTH: What's one lesson friendship has taught you?","DARE: Make up a 10-second advert for your favourite snack."],
+emoji:["🌧️ + ☀️ = ? (Hint: weather)","🐝 + 🍯 = ? (Hint: something sweet)","📚 + ❤️ = ? (Hint: a school-related feeling)","🌙 + ⭐ = ? (Hint: the night sky)","🎂 + 🎉 = ? (Hint: a special day)","🐱 + 🐟 = ? (Hint: a classic pairing)","👂 + ❤️ = ? (Hint: being there for someone)","🌍 + ✈️ = ? (Hint: an adventure)"],
+deep:["When do you feel most understood by a friend?","What's a dream you hope you get the chance to pursue?","What does being a dependable friend mean to you?","What's one thing you've learned about yourself recently?","How do you prefer friends to support you when you're having a difficult day?","What is a moment when someone's kindness stayed with you?","What kind of memories would you love to make with your friends?","What's something you wish people asked you about more often?"],
+funny:["Send a voice note pretending to be a serious news reporter announcing that snacks have disappeared.","Invent a dramatic name for the last thing you ate.","Describe your best friend as a weather forecast.","Make up a new dance move and give it a ridiculous name.","Try to write a sentence without using the letter 'e'.","Send three emojis that describe your morning — no explanation until someone guesses.","Create a funny slogan for your favourite school subject.","Tell a harmless joke and challenge someone to beat it."],
+know:["What's my favourite kind of music? Take a guess!","Would I choose a quiet evening or a busy outing? Guess!","What's one food you think I would never refuse?","What do you think makes me laugh most?","Which skill do you think I'd love to learn?","What kind of gift do you think I'd appreciate most?","What do you think is my biggest current goal?","What's one place you think I'd love to visit?"],
+kind:["Send a message thanking someone for something specific they did.","Tell a friend one strength you've noticed in them.","Ask someone how their day really went, then listen.","Share an encouraging quote that genuinely means something to you.","Thank someone who has helped you learn or grow.","Celebrate a friend's small win — every step counts.","Let a friend know you appreciate their sense of humour.","Offer to help someone with a small task, if you can."]
+};
+const titles={number:"🎲 Pick a Number",would:"🤔 Would You Rather?",truth:"💬 Truth or Dare",emoji:"🧩 Decode the Emoji",deep:"💜 Real Talk",funny:"😂 Funny Challenges",know:"🫶 How Well Do We Know?",kind:"🌟 Kindness Challenge"};
+let currentType="number",currentText="";
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function openGame(type){currentType=type;document.getElementById("playtitle").textContent=titles[type];document.getElementById("playbox").classList.add("show");document.getElementById("answer").textContent="";document.getElementById("choices").innerHTML="";nextPrompt();document.getElementById("playbox").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function closeGame(){document.getElementById("playbox").classList.remove("show")}
+function nextPrompt(){let text;if(currentType==="number"){let n=Math.floor(Math.random()*30)+1;text="You picked number "+n+"! "+bank.number[n-1];}else{text=pick(bank[currentType]);}
+currentText=text;document.getElementById("prompt").textContent=text;document.getElementById("answer").textContent="";if(currentType==="would"){document.getElementById("choices").innerHTML='<span class="chip">Choice A or B? Discuss both!</span>'}else if(currentType==="truth"){document.getElementById("choices").innerHTML='<span class="chip">Answer honestly — or pass.</span>'}else if(currentType==="emoji"){document.getElementById("choices").innerHTML='<span class="chip">Send your guess in the chat!</span>'}else{document.getElementById("choices").innerHTML='<span class="chip">Your turn 💫</span>'}}
+function sendPrompt(){shareText("💜 THE FRIENDSHIP ZONE\n\n"+titles[currentType]+"\n"+currentText+"\n\nYour turn! Answer if you feel comfortable. 😊")}
+function shareText(text){let url="https://wa.me/?text="+encodeURIComponent(text);window.open(url,"_blank","noopener")}
+function shareSite(){let text="💜 Check out The Friendship Zone — fun games, thoughtful questions and little challenges for friends: "+location.href; if(location.protocol==="file:"){text="💜 Let's play The Friendship Zone! Open this website after it's published on GitHub Pages."}shareText(text)}
+let toastTimer;function toast(msg){let t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("on"),1800)}
+</script>
+</body>
+</html>
